@@ -1,0 +1,376 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.965 0.006 240);
+  --foreground: oklch(0.27 0.01 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.27 0.01 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.27 0.01 250);
+  --primary: oklch(0.55 0.16 245);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.66 0.17 140);
+  --secondary-foreground: oklch(0.99 0 0);
+  --muted: oklch(0.96 0.006 240);
+  --muted-foreground: oklch(0.5 0.015 250);
+  --accent: oklch(0.94 0.04 140);
+  --accent-foreground: oklch(0.3 0.08 140);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.9 0.008 240);
+  --input: oklch(0.88 0.01 240);
+  --ring: oklch(0.55 0.16 245);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+.invoice-products th,
+.invoice-products td {
+  overflow-wrap: anywhere;
+}
+
+/* Headings may only break at spaces, so a short column never splits a word. */
+.invoice-products th {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+.invoice-products input,
+.invoice-products select {
+  min-width: 0;
+}
+
+/* Spin buttons and the date picker glyph eat width, so slim them down. */
+.invoice-products input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.invoice-products input[type="number"]::-webkit-inner-spin-button,
+.invoice-products input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+.invoice-products input[type="date"]::-webkit-calendar-picker-indicator {
+  width: 11px;
+  margin-left: 1px;
+  padding: 0;
+  opacity: 0.5;
+}
+
+
+@media print {
+  @page {
+    size: A4;
+    margin: 8mm;
+  }
+
+  .invoice-products thead {
+    display: table-header-group;
+  }
+
+  .invoice-products tr,
+  .invoice-document header,
+  .invoice-document section,
+  .invoice-document footer {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+/* ---------- App chrome (editor only; never printed) ---------- */
+:root {
+  --ink: oklch(0.22 0.04 255);
+  --ink-foreground: oklch(0.98 0.005 240);
+  --ink-muted: oklch(0.72 0.03 250);
+  --gradient-brand: linear-gradient(120deg, var(--primary), var(--secondary));
+  --gradient-page: radial-gradient(1200px 500px at 10% -10%, color-mix(in oklab, var(--primary) 14%, transparent), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, color-mix(in oklab, var(--secondary) 14%, transparent), transparent 60%);
+  --shadow-paper: 0 1px 2px color-mix(in oklab, var(--ink) 8%, transparent), 0 24px 60px -24px color-mix(in oklab, var(--ink) 35%, transparent);
+  --shadow-glow: 0 8px 24px -8px color-mix(in oklab, var(--primary) 60%, transparent);
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-ink-muted: var(--ink-muted);
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@utility bg-page {
+  background-color: var(--background);
+  background-image: var(--gradient-page);
+}
+@utility bg-brand-gradient {
+  background-image: var(--gradient-brand);
+}
+@utility shadow-paper {
+  box-shadow: var(--shadow-paper);
+}
+@utility shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+@utility tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.6rem;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-foreground);
+  background: color-mix(in oklab, var(--ink-foreground) 8%, transparent);
+  transition: background 0.15s, transform 0.15s;
+  &:hover { background: color-mix(in oklab, var(--ink-foreground) 16%, transparent); }
+  &:active { transform: scale(0.97); }
+  &[aria-pressed="true"] { background: color-mix(in oklab, var(--ink-foreground) 22%, transparent); }
+}
+@utility tool-btn-primary {
+  color: var(--primary-foreground);
+  background-image: var(--gradient-brand);
+  box-shadow: var(--shadow-glow);
+  &:hover { filter: brightness(1.08); background-image: var(--gradient-brand); }
+  &:disabled { opacity: 0.7; }
+}
+
+@keyframes doc-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-doc-in { animation: doc-in 0.35s ease-out; }
+
+/* Workspace-only tokens keep the document's existing palette untouched. */
+:root {
+  --workspace-background: oklch(0.972 0.004 170);
+  --workspace-surface: oklch(0.945 0.008 170);
+  --workspace-brand: oklch(0.43 0.085 176);
+  --workspace-brand-foreground: oklch(0.99 0 0);
+  --workspace-accent: oklch(0.91 0.05 160);
+  --workspace-accent-foreground: oklch(0.32 0.06 170);
+  --workspace-sidebar: oklch(0.245 0.024 175);
+  --workspace-sidebar-foreground: oklch(0.97 0.008 160);
+  --workspace-sidebar-muted: oklch(0.7 0.02 170);
+}
+.dark {
+  --workspace-background: oklch(0.19 0.014 170);
+  --workspace-surface: oklch(0.27 0.02 170);
+  --workspace-brand: oklch(0.76 0.1 170);
+  --workspace-brand-foreground: oklch(0.2 0.02 170);
+  --workspace-accent: oklch(0.34 0.045 170);
+  --workspace-accent-foreground: oklch(0.9 0.05 160);
+}
+@theme inline {
+  --color-workspace-background: var(--workspace-background);
+  --color-workspace-surface: var(--workspace-surface);
+  --color-workspace-brand: var(--workspace-brand);
+  --color-workspace-brand-foreground: var(--workspace-brand-foreground);
+  --color-workspace-accent: var(--workspace-accent);
+  --color-workspace-accent-foreground: var(--workspace-accent-foreground);
+  --color-workspace-sidebar: var(--workspace-sidebar);
+  --color-workspace-sidebar-foreground: var(--workspace-sidebar-foreground);
+  --color-workspace-sidebar-muted: var(--workspace-sidebar-muted);
+}
+.workspace { background: var(--workspace-background); letter-spacing: 0; }
+.workspace-sidebar { display: none; background: var(--workspace-sidebar); }
+.workspace-navigation { display: flex; flex-direction: column; gap: 6px; padding: 0 12px 12px; }
+.workspace-nav { height: 44px; padding: 12px; justify-content: flex-start; gap: 12px; font-size: 13px; color: var(--workspace-sidebar-muted); }
+.workspace-nav:hover { background: color-mix(in oklab, var(--workspace-sidebar-foreground) 8%, transparent); color: var(--workspace-sidebar-foreground); }
+.workspace-nav-active, .workspace-nav-active:hover { background: var(--workspace-accent); color: var(--workspace-accent-foreground); }
+.workspace-topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 64px; padding: 12px 20px; background: var(--card); border-bottom: 1px solid var(--border); }
+.workspace-content { padding: 24px 12px 40px; max-width: 1200px; margin-inline: auto; }
+.workspace-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 20px; }
+.workspace-primary, .workspace-primary:hover { background: var(--workspace-brand); color: var(--workspace-brand-foreground); box-shadow: none; }
+.workspace-primary:hover { filter: brightness(1.12); }
+.workspace-panel { padding-block: 20px; border-top: 1px solid var(--border); }
+.workspace-panel form { padding-block: 14px; }
+.workspace-panel li { padding-block: 16px; }
+.workspace-panel th { padding-block: 12px; }
+.workspace-panel td { padding-block: 10px; }
+@media (min-width: 640px) {
+  .workspace-content { padding: 32px 24px 48px; }
+  .workspace-topbar { padding-inline: 24px; }
+}
+@media (min-width: 1024px) {
+  .workspace-sidebar { position: fixed; inset: 0 auto 0 0; width: 220px; display: flex; flex-direction: column; }
+  .workspace-main { margin-left: 220px; }
+  .workspace-collapsed .workspace-sidebar { width: 72px; }
+  .workspace-collapsed .workspace-main { margin-left: 72px; }
+  .workspace-collapsed .workspace-nav { justify-content: center; padding-inline: 0; }
+  .workspace-navigation { display: flex; flex-direction: column; padding: 0 12px; gap: 6px; }
+  .workspace-nav { flex-direction: row; justify-content: flex-start; padding: 12px; height: 44px; gap: 12px; font-size: 13px; }
+  .workspace-topbar { padding-inline: 32px; }
+  .workspace-content { padding-inline: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-doc-in { animation: none; }
+  .workspace * { scroll-behavior: auto; transition: none; }
+}
+@media print {
+  .workspace { background: var(--card); }
+  .workspace-main { margin: 0; }
+  .workspace-content { max-width: none; margin: 0; padding: 0; }
+  /* Editor chrome (side menu, top bar, toolbar, panels) must never print. These
+     classes set `display` in plain CSS, which beats Tailwind's layered print:hidden. */
+  .workspace-sidebar,
+  .workspace-topbar,
+  .workspace-toolbar,
+  .workspace-panel,
+  [data-html2canvas-ignore] { display: none; }
+  /* Keep the sheet inside the printable page so no column is cut off. */
+  .invoice-document { max-width: 100%; }
+  .workspace:has(.delivery-receipt-section) .invoice-document { display: none; }
+  .delivery-receipt { max-width: 100%; border: 0; padding: 0; }
+  .delivery-receipt-section header,
+  .delivery-receipt-section section,
+  .delivery-receipt-section footer { break-inside: avoid; }
+}
+
+/* Private entrance has an isolated palette; the printed documents are unchanged. */
+:root {
+  --entrance-background: oklch(0.18 0.012 175);
+  --entrance-surface: oklch(0.24 0.014 175);
+  --entrance-accent: oklch(0.86 0.14 156);
+  --entrance-accent-foreground: oklch(0.21 0.03 170);
+  --entrance-border: oklch(0.36 0.02 170);
+  --entrance-error: oklch(0.8 0.12 30);
+}
+@theme inline {
+  --color-entrance-accent: var(--entrance-accent);
+  --color-entrance-error: var(--entrance-error);
+}
+.private-entrance { position: relative; display: flex; flex-direction: column; min-height: 100svh; overflow: hidden; background: var(--entrance-background); color: var(--workspace-sidebar-foreground); letter-spacing: 0; }
+.entrance-grid { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(var(--entrance-surface) 1px, transparent 1px), linear-gradient(90deg, var(--entrance-surface) 1px, transparent 1px); background-size: 72px 72px; mask-image: linear-gradient(transparent, var(--foreground) 40%, transparent); opacity: 0.5; }
+.entrance-content { margin-block: auto; padding-top: 28px; animation: entrance-arrive 700ms ease-out both; }
+.vault-emblem { position: relative; width: 144px; height: 144px; display: grid; place-items: center; }
+.vault-ring { position: absolute; inset: 0; border: 1px dashed var(--entrance-border); border-radius: 50%; animation: vault-turn 40s linear infinite; }
+.vault-ring-inner { inset: 12px; border-style: solid; border-top: 2px solid var(--entrance-accent); border-bottom: 2px solid var(--entrance-accent); animation-duration: 14s; animation-direction: reverse; }
+.vault-center { width: 88px; height: 88px; display: grid; place-items: center; border: 1px solid var(--entrance-border); background: var(--entrance-surface); color: var(--entrance-accent); border-radius: 24px; transition: transform 600ms, background 600ms; }
+.entrance-input { background: var(--entrance-surface); border-color: var(--entrance-border); }
+.entrance-submit, .entrance-submit:hover { background: var(--entrance-accent); color: var(--entrance-accent-foreground); }
+.entrance-submit:hover { filter: brightness(1.08); }
+.entrance-submit svg { transition: transform 200ms; }
+.entrance-submit:hover svg { transform: translateX(4px); }
+.entrance-unlocked .vault-center { transform: scale(1.12); background: var(--entrance-accent); color: var(--entrance-accent-foreground); }
+@keyframes vault-turn { to { transform: rotate(360deg); } }
+@keyframes entrance-arrive { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .private-entrance *, .private-entrance *::before { animation: none; transition: none; } }
